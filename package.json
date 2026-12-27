@@ -1,0 +1,33 @@
+{
+  "name": "paskitactical",
+  "version": "1.0.0",
+  "description": "Penilaian dan rekapitulasi lomba baris-berbaris, edisi terbuka",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "server": "node --disable-warning=ExperimentalWarning --watch server/src/main.ts",
+    "web": "vite web",
+    "build": "vite build web",
+    "typecheck": "tsc && tsc -p web",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec \"server/tests/**/*.test.ts\" \"web/tests/**/*.test.ts\" \"simulasi/*.test.js\" \"scripts/*.test.js\"",
+    "api": "node --disable-warning=ExperimentalWarning scripts/tulis-api.js",
+    "simulasi": "node --disable-warning=ExperimentalWarning simulasi/bandingkan.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

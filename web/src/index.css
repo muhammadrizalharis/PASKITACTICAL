@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+/* Nama warna yang dipakai komponen. Nilainya mengikuti tema di atribut data-tema. */
+@theme inline {
+  --font-papan: 'Arial Narrow', 'Roboto Condensed', 'Liberation Sans Narrow', 'Nimbus Sans Narrow', 'Arial', sans-serif;
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-good: var(--good);
+}
+
+:root {
+  color-scheme: light;
+  --ink: #eef1f7;
+  --panel: #ffffff;
+  --raised: #dde4f0;
+  --line: #a9b7d0;
+  --text: #0b1b3b;
+  --muted: #495b7c;
+  --brand: #14316e;
+  --on-brand: #ffffff;
+  --accent: #096f80;
+  --danger: #b0132b;
+  --good: #0b6b45;
+}
+
+/* Papan skor dan bilah atas selalu gelap, apa pun temanya. */
+:root[data-tema='gelap'],
+.malam {
+  color-scheme: dark;
+  --ink: #050d20;
+  --panel: #0b1a38;
+  --raised: #17305f;
+  --line: #2c4a80;
+  --text: #f3f6ff;
+  --muted: #a5b6d8;
+  --brand: #f4b731;
+  --on-brand: #171000;
+  --accent: #35d3ea;
+  --danger: #ff9d9d;
+  --good: #72e6b6;
+}
+
+body {
+  @apply bg-ink text-text antialiased;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-papan font-bold uppercase tracking-wide;
+}
+
+:focus-visible {
+  @apply outline-3 outline-offset-2 outline-accent;
+}
+
+dialog::backdrop {
+  background: rgb(3 8 20 / 0.7);
+}
+
+@utility angka {
+  @apply font-papan font-bold tabular-nums;
+}
+
+/* Potongan miring seperti sayap di logo. Hanya untuk hiasan, karena garis fokus ikut terpotong. */
+@utility miring {
+  clip-path: polygon(0.5em 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .baru {
+    animation: baru 2.4s ease-out;
+  }
+}
+
+@keyframes baru {
+  from {
+    box-shadow: 0 0 0 5px var(--brand);
+  }
+}
+
+@media print {
+  :root,
+  :root[data-tema='gelap'] {
+    --ink: #fff;
+    --panel: #fff;
+    --raised: #eee;
+    --line: #888;
+    --text: #000;
+    --muted: #333;
+    --brand: #000;
+    --danger: #000;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
